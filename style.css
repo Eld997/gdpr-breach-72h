@@ -1,0 +1,157 @@
+/* ============ Βασικές μεταβλητές (CSS custom properties) ============ */
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #616e7c;
+  --border: #d9e2ec;
+  --accent: #1f4e79;
+  --ok: #2f855a;
+  --warn: #b7791f;
+  --danger: #c53030;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ============ Κεφαλίδα & υποσέλιδο ============ */
+.site-header, .site-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 8px;
+}
+.site-header h1 { margin: 0; color: var(--accent); font-size: 1.7rem; }
+.subtitle { margin: 6px 0 0; color: var(--muted); }
+.site-footer { font-size: 0.85rem; color: var(--muted); padding-bottom: 32px; }
+.site-footer a { color: var(--accent); }
+
+/* ============ Διάταξη: δύο στήλες σε μεγάλη οθόνη, μία σε κινητό ============ */
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+.card h3 { margin: 20px 0 4px; font-size: 1rem; color: var(--accent); }
+
+/* ============ Φόρμα ============ */
+.field { margin: 0 0 14px; border: 0; padding: 0; min-inline-size: 0; }
+label, legend, .label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.92rem; }
+label.inline { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin-right: 14px; }
+
+input[type="text"], input[type="number"], input[type="datetime-local"],
+input[type="search"], select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Η κλάση .invalid μπαίνει/βγαίνει από τη JavaScript με classList */
+.invalid { border-color: var(--danger) !important; background: #fff5f5 !important; }
+
+.hint { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
+.error { color: var(--danger); font-size: 0.82rem; margin: 4px 0 0; min-height: 1em; }
+
+.formula { font-family: Consolas, "Courier New", monospace; color: var(--muted); margin: 0 0 10px; }
+
+.cb-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+
+/* ============ Προεπισκόπηση σοβαρότητας ============ */
+.preview {
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 6px 0 16px;
+  background: #eef2f7;
+  font-size: 0.92rem;
+}
+.preview strong { font-size: 1.05rem; }
+
+/* Χρώματα ανά επίπεδο σοβαρότητας (ίδιες κλάσεις σε preview και badges) */
+.sev-low      { background: #e6f4ea; color: #1e5631; }
+.sev-medium   { background: #fff4db; color: #7a4f01; }
+.sev-high     { background: #fde2e1; color: #8a1f1f; }
+.sev-veryhigh { background: #7a1212; color: #fff; }
+
+/* ============ Κουμπιά ============ */
+.btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover { background: #f0f4f8; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); width: 100%; padding: 10px; font-weight: 600; }
+.btn.primary:hover { background: #173b5c; }
+.btn.small { font-size: 0.85rem; padding: 5px 10px; }
+.btn.danger { color: var(--danger); border-color: #f5c2c2; }
+.btn.danger.confirm { background: var(--danger); color: #fff; }
+
+.form-message { margin: 10px 0 0; font-weight: 600; min-height: 1.2em; }
+.form-message.ok { color: var(--ok); }
+.form-message.fail { color: var(--danger); }
+
+/* ============ Μητρώο ============ */
+.list-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.filters { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin: 12px 0; }
+.counter { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+.empty { color: var(--muted); text-align: center; padding: 20px 0; }
+
+.breach-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+
+.breach {
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.breach.state-ok      { border-left-color: var(--ok); }
+.breach.state-warn    { border-left-color: var(--warn); }
+.breach.state-overdue { border-left-color: var(--danger); }
+.breach.state-closed  { border-left-color: #9aa5b1; opacity: 0.9; }
+
+.breach-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.breach .breach-title { margin: 0; font-size: 1rem; color: var(--text); }
+.badge { font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+
+.meta { color: var(--muted); font-size: 0.82rem; margin: 4px 0 8px; }
+
+.countdown {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.countdown.ok { color: var(--ok); }
+.countdown.warn { color: var(--warn); }
+.countdown.overdue { color: var(--danger); }
+
+.advice { font-size: 0.85rem; background: #f7f9fb; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Μητρώο Παραβιάσεων · 72 ώρες (άρθ. 33 ΓΚΠΔ)</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: το script εκτελείται αφού διαβαστεί όλη η HTML, άρα τα στοιχεία υπάρχουν στο DOM -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Μητρώο Παραβιάσεων Δεδομένων</h1>
+    <p class="subtitle">Καταγραφή περιστατικών (άρθ. 33(5) ΓΚΠΔ), αντίστροφη μέτρηση 72 ωρών (άρθ. 33(1)) και ενδεικτική αξιολόγηση σοβαρότητας με τη μεθοδολογία ENISA.</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ===================== ΦΟΡΜΑ ΚΑΤΑΓΡΑΦΗΣ ===================== -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Νέο περιστατικό</h2>
+
+      <!-- novalidate: κάνουμε τον έλεγχο εμείς με JavaScript, για να δείχνουμε δικά μας μηνύματα -->
+      <form id="breachForm" novalidate>
+
+        <div class="field">
+          <label for="title">Σύντομη περιγραφή *</label>
+          <input id="title" name="title" type="text" minlength="5" maxlength="120"
+                 placeholder="π.χ. Αποστολή email σε λάθος παραλήπτη" required>
+          <small class="hint">Μην γράφετε ονόματα ή άλλα στοιχεία των υποκειμένων (ελαχιστοποίηση, άρθ. 5(1)(γ)).</small>
+          <p class="error" data-for="title"></p>
+        </div>
+
+        <div class="field">
+          <label for="awareAt">Χρόνος γνώσης του περιστατικού *</label>
+          <input id="awareAt" name="awareAt" type="datetime-local" required>
+          <small class="hint">Η προθεσμία ξεκινά όταν ο υπεύθυνος επεξεργασίας έχει εύλογο βαθμό βεβαιότητας ότι συνέβη περιστατικό ασφαλείας που έθιξε προσωπικά δεδομένα (EDPB, Κατευθ. 9/2022).</small>
+          <p class="error" data-for="awareAt"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Ρόλος της οργάνωσης *</legend>
+          <label class="inline"><input type="radio" name="role" value="controller" checked> Υπεύθυνος επεξεργασίας</label>
+          <label class="inline"><input type="radio" name="role" value="processor"> Εκτελών την επεξεργασία</label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Είδος παραβίασης *</legend>
+          <label class="inline"><input type="checkbox" name="type" value="confidentiality"> Εμπιστευτικότητα</label>
+          <label class="inline"><input type="checkbox" name="type" value="integrity"> Ακεραιότητα</label>
+          <label class="inline"><input type="checkbox" name="type" value="availability"> Διαθεσιμότητα</label>
+          <p class="error" data-for="type"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="subjects">Εκτιμώμενος αριθμός υποκειμένων *</label>
+          <input id="subjects" name="subjects" type="number" min="1" step="1" placeholder="π.χ. 120" required>
+          <p class="error" data-for="subjects"></p>
+        </div>
+
+        <!-- ---------- Αξιολόγηση σοβαρότητας ENISA ---------- -->
+        <h3>Αξιολόγηση σοβαρότητας (ENISA)</h3>
+        <p class="formula">SE = DPC × EI + CB</p>
+
+        <div class="field">
+          <label for="dpc">Πλαίσιο επεξεργασίας (DPC) *</label>
+          <select id="dpc" name="dpc" required>
+            <option value="">— Επιλέξτε κατηγορία δεδομένων —</option>
+            <optgroup label="Απλά δεδομένα">
+              <option value="1">Απλά (π.χ. όνομα, email, τηλέφωνο) · 1</option>
+              <option value="2">Απλά, επιτρέπουν συμπεράσματα για οικονομική/κοινωνική κατάσταση · 2</option>
+              <option value="3">Απλά, επιτρέπουν συμπεράσματα για υγεία, σεξουαλική ζωή, πεποιθήσεις · 3</option>
+              <option value="4">Απλά, κρίσιμα για την προσωπική ασφάλεια · 4</option>
+            </optgroup>
+            <optgroup label="Δεδομένα συμπεριφοράς">
+              <option value="1">Συμπεριφοράς, ελάχιστη πληροφόρηση ή δημόσια διαθέσιμα · 1</option>
+              <option value="2">Συμπεριφοράς (π.χ. τοποθεσία, συνήθειες) · 2</option>
+              <option value="3">Συμπεριφοράς, επιτρέπουν δημιουργία προφίλ · 3</option>
+              <option value="4">Συμπεριφοράς, προφίλ βασισμένο σε ευαίσθητα δεδομένα · 4</option>
+            </optgroup>
+            <optgroup label="Οικονομικά δεδομένα">
+              <option value="1">Οικονομικά, ελάχιστη πληροφόρηση · 1</option>
+              <option value="2">Οικονομικά, χωρίς σημαντική εικόνα της κατάστασης · 2</option>
+              <option value="3">Οικονομικά (π.χ. εισοδήματα, συναλλαγές) · 3</option>
+              <option value="4">Οικονομικά, πλήρη στοιχεία κάρτας που επιτρέπουν απάτη · 4</option>
+            </optgroup>
+            <optgroup label="Ευαίσθητα δεδομένα (άρθ. 9–10)">
+              <option value="1">Ευαίσθητα, δημόσια διαθέσιμα ή ελάχιστη πληροφόρηση · 1</option>
+              <option value="2">Ευαίσθητα, μόνο γενικά συμπεράσματα · 2</option>
+              <option value="3">Ευαίσθητα, συμπεράσματα για ευαίσθητες πληροφορίες · 3</option>
+              <option value="4">Ευαίσθητα (υγεία, πολιτικά φρονήματα κ.λπ.) · 4</option>
+            </optgroup>
+          </select>
+          <p class="error" data-for="dpc"></p>
+        </div>
+
+        <div class="field">
+          <label for="ei">Ευκολία ταυτοποίησης (EI) *</label>
+          <select id="ei" name="ei" required>
+            <option value="">— Επιλέξτε —</option>
+            <option value="0.25">Αμελητέα · 0,25</option>
+            <option value="0.5">Περιορισμένη · 0,5</option>
+            <option value="0.75">Σημαντική · 0,75</option>
+            <option value="1">Μέγιστη (π.χ. ονοματεπώνυμο) · 1</option>
+          </select>
+          <p class="error" data-for="ei"></p>
+        </div>
+
+        <div class="cb-grid">
+          <div class="field">
+            <label for="cbConf">Απώλεια εμπιστευτικότητας</label>
+            <select id="cbConf" name="cbConf">
+              <option value="0">Καμία ένδειξη παράνομης επεξεργασίας · 0</option>
+              <option value="0.25">Γνωστοί παραλήπτες · +0,25</option>
+              <option value="0.5">Άγνωστος αριθμός παραληπτών · +0,5</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cbInt">Απώλεια ακεραιότητας</label>
+            <select id="cbInt" name="cbInt">
+              <option value="0">Χωρίς εντοπισμένη κατάχρηση · 0</option>
+              <option value="0.25">Πιθανή κατάχρηση, ανακτήσιμα · +0,25</option>
+              <option value="0.5">Πιθανή κατάχρηση, μη ανακτήσιμα · +0,5</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cbAvail">Απώλεια διαθεσιμότητας</label>
+            <select id="cbAvail" name="cbAvail">
+              <option value="0">Εύκολα ανακτήσιμα · 0</option>
+              <option value="0.25">Προσωρινή μη διαθεσιμότητα · +0,25</option>
+              <option value="0.5">Πλήρης, χωρίς αντίγραφο ασφαλείας · +0,5</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label">Κακόβουλη πρόθεση</span>
+            <label class="inline"><input id="cbMalicious" name="cbMalicious" type="checkbox" value="0.5"> Ναι · +0,5</label>
+          </div>
+        </div>
+
+        <!-- Ζωντανή προεπισκόπηση: ενημερώνεται με το event "input" σε κάθε αλλαγή -->
+        <div id="preview" class="preview" aria-live="polite">
+          Συμπληρώστε DPC και EI για να δείτε τη σοβαρότητα.
+        </div>
+
+        <button type="submit" class="btn primary">Καταχώριση στο μητρώο</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <!-- ===================== ΜΗΤΡΩΟ ===================== -->
+    <section class="card" aria-labelledby="list-title">
+      <div class="list-header">
+        <h2 id="list-title">Μητρώο περιστατικών</h2>
+        <button id="exportBtn" type="button" class="btn small">Εξαγωγή JSON</button>
+      </div>
+
+      <div class="filters">
+        <input id="search" type="search" placeholder="Αναζήτηση στην περιγραφή…" aria-label="Αναζήτηση">
+        <select id="statusFilter" aria-label="Φίλτρο κατάστασης">
+          <option value="all">Όλα</option>
+          <option value="open">Σε εξέλιξη</option>
+          <option value="notified">Γνωστοποιήθηκαν</option>
+          <option value="not_required">Χωρίς γνωστοποίηση</option>
+        </select>
+      </div>
+
+      <p id="counter" class="counter"></p>
+      <ul id="breachList" class="breach-list"></ul>
+      <p id="emptyState" class="empty">Δεν υπάρχουν καταχωρίσεις.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Ενδεικτικό εργαλείο.</strong> Η κλίμακα ENISA βοηθά στην αξιολόγηση, δεν ταυτίζεται με τα νομικά κριτήρια των άρθ. 33–34. Η τελική κρίση ανήκει στον υπεύθυνο επεξεργασίας, με τη συνδρομή του DPO.</p>
+    <p><strong>Ιδιωτικότητα:</strong> τα δεδομένα αποθηκεύονται μόνο στον browser σας (localStorage) και δεν αποστέλλονται πουθενά.</p>
+    <p>Πηγές: <a href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_el" target="_blank" rel="noopener">EDPB, Κατευθυντήριες 9/2022</a> ·
+      <a href="https://www.enisa.europa.eu/publications/dbn-severity" target="_blank" rel="noopener">ENISA, μεθοδολογία σοβαρότητας (2013)</a> ·
+      <a href="https://www.dpa.gr/el/foreis/asfaleia_dedomenwn/gnwstopoiisi_paraviasis" target="_blank" rel="noopener">ΑΠΔΠΧ, γνωστοποίηση παραβίασης</a></p>
+  </footer>
+
+</body>
+</html>
